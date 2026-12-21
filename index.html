@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Girl Who Keeps the Pigeons</title>
+<meta name="claude:search" content="A first-person story game set inside Kowloon Walled City on 14 January 1987. The player walks dark alleys, a fish ball factory, stairwells, flats and rooftops with a torch, meets voiced residents and delivers one last letter. Photorealistic baked lighting, spatial sound, steam, dripping pipes, working old televisions and a jumbo jet overhead. A walking simulator and exploration adventure for keyboard, touch, gamepad or VR headset.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;600;900&family=LXGW+WenKai+TC&display=swap">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body>
+<canvas id="view" tabindex="0" aria-label="First person view of the Walled City"></canvas>
+<div id="hud">
+  <p id="goal"></p><p id="note" role="status"></p><i id="dot"></i>
+  <button id="prompt" type="button" tabindex="-1" hidden><kbd>E</kbd><span id="ptext"></span></button>
+  <div id="mark" hidden></div>
+  <div id="sub" hidden><b id="who"></b><span id="line"></span></div>
+  <div id="stick"><i id="nub"></i></div>
+  <nav id="pads"><button id="act" type="button">Use</button><button id="btnTorch" type="button">Torch</button><button id="btnHint" type="button">Way</button><button id="btnMenu" type="button">Menu</button></nav>
+</div>
+<section id="title">
+  <div><p class="zh" lang="zh-Hant">九龍城寨</p><h1>The Girl Who Keeps the&nbsp;Pigeons</h1>
+  <p class="lede">Kowloon Walled City, 14 January 1987. The radio says it is all coming down. You have one letter left to deliver, and it has no address.</p>
+  <div class="go"><button id="begin" type="button" disabled>Loading</button><button id="cont" type="button" hidden>Continue</button><button id="vr" type="button" hidden>Play in VR</button></div>
+  <div id="bar"><i></i></div>
+  <p class="keys"><span>WASD to walk, mouse to look, E to use things, F torch, H shows the way, Shift to hurry.</span><span class="t">Left thumb walks, right thumb looks, tap to use things.</span> Headphones, please.</p></div>
+</section>
+<section id="menu" hidden><div><h2>Paused</h2><button id="resume" type="button">Back to the round</button>
+  <label>Look speed <input id="sens" type="range" min=".3" max="2.5" step=".05"></label><label>Volume <input id="vol" type="range" min="0" max="1.2" step=".02"></label>
+  <label class="c"><input id="subs" type="checkbox"> Subtitles</label><label class="c"><input id="bob" type="checkbox"> Head movement and camera shake</label><button id="restart" type="button" class="q">Start again from the street</button></div></section>
+<section id="letter" hidden><article><p id="letterText"></p><button id="closeLetter" type="button">Fold it away</button></article></section>
+<section id="end" hidden><div><p>They were cleared from the city in stages. The last wall came down in 1994, and there is a park there now.</p><p>Siu Mei says the birds went on circling the empty air for a week, at the height of the sixth floor, looking for the roof.</p><p>He still comes every day. She still tells him he is late.</p><button id="again" type="button">Walk it again</button></div></section>
+<script type="module" src="src/main.js"></script>
+</body></html>

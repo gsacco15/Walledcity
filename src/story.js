@@ -1,0 +1,32 @@
+// The script. Each line: [audio id or null, speaker, text, seconds when there is no recording]
+const L = (id, who, text, s) => ({ id, who, text, s });
+const K = 'Old Keung', D = 'Dr Lau', C = 'Chan', S = 'Granny Sze', M = 'Siu Mei';
+export const LINES = {
+  k1: L('k1', K, "You're late. Never mind. My knee is finished, so today the letters are yours. And what a day to start. You heard the radio? They are pulling it down. All of it. The whole Walled City."),
+  k2: L('k2', K, "One letter left. No name. No door number. It says only: to the girl who keeps the pigeons. Thirty-five years I carry the post in here, and that one, I never delivered. Take the torch. The power has been bad all day."),
+  k3: L('k3', K, "Go in, and ask Doctor Lau, the dentist. She looks in everybody's mouth. She knows everybody's business."), k4: L('k4', K, "Still here? That letter has waited long enough."),
+  l1: L('l1', D, "Mind the step, it's wet. It is always wet. Toothache? No. Ah. That's old Keung's satchel. So, he finally sent someone."), l2: L('l2', D, "Pigeons? Every roof here has pigeons. Ask Chan, in the fish ball factory. His family was here before there were roofs. And tell him, that molar will not fix itself."), l3: L('l3', D, "No licence, they tell me. Thirty years of teeth. Tell me, where do I send those?"),
+  c1: L('c1', C, "Careful! Floor is slippery! Who? Pigeons? I have nine hundred pounds of fish paste, and you want to talk about pigeons?"), c2: L('c2', C, "Aiya! Every day! Every single day! Listen, postman. The meter board is down the alley, past the shrine. Bring the small switches up first, the red one last, or it all trips again. Go, go! My fish!"),
+  c3: L('c3', C, "Ha! Better than the last electrician! Pigeon girl... that is the Sze family. Third floor, the green gate. Here, the key for the stairs. And tell old Sze, I still owe her for the noodles."),
+  s1: L('s1', S, "The gate is open. It is always open. Come in, come in. You're letting the noise in."), s2: L(null, S, "The girl who keeps the pigeons? That will be Siu Mei, my daughter. She is on the roof. She is always on the roof. Up the stairs, until there are no more stairs.", 9.5),
+  m1: L('m1', M, "Whoa, don't move! You'll scare them. Okay. You're not our usual postman."), m2: L(null, M, "For me? This says nineteen fifty-two. I wasn't even born! Hang on. Before me, these were Ma's birds. Oh. Oh, it's her. She's the girl.", 9.5),
+  m3: L('m3', M, "Wait. Her white one got loose again. He's on the far roof, over the plank. He wears the ring she made. Bring him, and she'll believe you. And don't look down, okay?"), m4: L('m4', M, "You got him! He never lets anyone. Go on, take the ring to her. And listen for the plane. When it comes over, you can read the numbers on its belly."),
+  s3: L('s3', S, "That ring. I made it for my first white bird, and I have moved it from bird to bird ever since. Give me the letter. No. My eyes are no good now. You read it to me."),
+  letter: L('letter', 'The letter', "To the girl who keeps the pigeons. I am the new postman. I do not know your name, because you never get any letters. So I am writing you one. Every evening, I finish on your roof. Because from there, I can see the whole city. And because you are there. If you would like to have tea with me, leave the white bird's cage open. If not, I will only be the postman. I will still come every day."),
+  s4: L('s4', S, "That cage was always open. Stupid man. Thirty-five years, he brings me the electric bill. Come. Up to the roof. It's nearly time for the plane."),
+  k5: L('k5', K, "Six floors. Don't tell my knee."), s5: L('s5', S, "You're late."), k6: L('k6', K, "I know."),
+};
+export const GOALS = ["Talk to the old postman by the lamp", "Go in and find Dr Lau, the dentist", "Find Chan in the fish ball factory", "Find the meter board, past the shrine", "The lights are back. Return to Chan", "Unlock the stair gate, across from the store", "Third floor, the green gate", "Up the stairs until there are no more stairs", "Cross the plank and bring back the white bird", "Take the white bird to Siu Mei", "Take the ring down to Granny Sze", "Go back up to the roof", ""];
+export const LOOK = [ // things worth stopping for: [x, y, z, title, text]
+  [29.4, 1.1, 10.1, 'Shrine to Tin Hau', 'Three sticks of incense, still burning. Somebody was here a minute ago. She looks after people at sea, and people without papers.'],
+  [16.7, 1, 24.2, "Dentist's window", 'Six sets of teeth on red velvet. China had trained the dentists, Hong Kong would not license them, so they set up here, where nobody asked.'],
+  [21.8, 1.2, 16.3, 'Corner store', 'Rice, lamp oil, joss paper, one of everything. The till is a biscuit tin.'],
+  [15.7, 3.7, 11.9, 'Mahjong', 'Nobody looks up. The game has been going since breakfast, and possibly since 1971.'],
+  [15.9, 12, 11.4, 'The reader', "He holds the paper out so you can see it. Fourteenth of January, 1987: the city will be cleared. He's reading the horse results."],
+  [15, 14.8, 11, 'Empty flat', 'Six people lived here. The bags of cement were for a kitchen.'],
+  [18.55, 1.6, 25.6, 'Pipes', 'Eight standpipes for thirty-three thousand people. Everything else, they ran themselves.'],
+  [18.7, 17.6, 29.8, 'Kai Tak', 'The runway starts past those blocks. The planes come over the roofs so low that people swear they can smell the kerosene.'],
+];
+export const NODES = { st: [18, 0, 38], en: [18, 0, 31], a1: [17.8, 0, 23], x: [17.8, 0, 15.35], dt: [16.2, 0, 22.5], fo: [12.8, 0, 15.3], fi: [12.8, 0, 13.2], g: [20.55, 0, 15.3], a4: [28.7, 0, 15.3], sh: [28.6, 0, 9.9], bd: [28.45, 0, 5.9], ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6].flatMap(f => [['L' + f, [20.2, f * 2.8, 13.7]], ...(f < 6 ? [['p' + f, [23.3, f * 2.8, 13.6]], ['q' + f, [23.3, f * 2.8 + 1.4, 9.6]], ['r' + f, [21.75, f * 2.8 + 1.4, 9.6]], ['s' + f, [21.75, f * 2.8 + 2.8, 13.5]]] : [])])), sz: [17.3, 8.4, 13.5], rd: [18.2, 16.8, 13.75], k1: [16, 16.8, 13.75], k2: [14.6, 16.8, 16.6], k3: [16.3, 16.8, 19], pw: [16.3, 16.8, 22.8], me: [12.9, 16.8, 24.6], pe: [19.5, 16.8, 22.8], bi: [22.2, 16.8, 21.6] };
+export const EDGES = ['st en', 'en a1', 'a1 dt', 'a1 x', 'x fo', 'fo fi', 'x g', 'g a4', 'a4 sh', 'sh bd', 'g L0', ...[0, 1, 2, 3, 4, 5].flatMap(f => [`L${f} p${f}`, `p${f} q${f}`, `q${f} r${f}`, `r${f} s${f}`, `s${f} L${f + 1}`]), 'L3 sz', 'L6 rd', 'rd k1', 'k1 k2', 'k2 k3', 'k3 pw', 'pw me', 'pw pe', 'pe bi'].map(e => e.split(' '));
+export const TARGET = ['en', 'dt', 'fi', 'bd', 'fi', 'g', 'sz', 'me', 'bi', 'me', 'sz', 'me', null];

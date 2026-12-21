@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf8><!-- fonts: npm @fontsource/noto-serif-tc, noto-sans-tc, lxgw-wenkai-tc -->
+<link rel=stylesheet href="/_/nt/node_modules/@fontsource/noto-serif-tc/900.css"><link rel=stylesheet href="/_/nt/node_modules/@fontsource/noto-sans-tc/900.css"><link rel=stylesheet href="/_/nt/node_modules/@fontsource/lxgw-wenkai-tc/700.css"><style>
+body{margin:0;width:2048px;height:2048px;position:relative;background:transparent;overflow:hidden}
+.c{position:absolute;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;line-height:1.05}
+</style><body><script>
+const V='writing-mode:vertical-rl;letter-spacing:.06em;';
+const F={Serif:'Noto Serif TC',Sans:'Noto Sans TC'};const C=[]; const c=(id,w,h,css,html)=>C.push({id,w,h,css,html});
+// lit box signs (vertical)
+const box=(id,w,h,bg,fg,t,fs,f='Serif',b='')=>c(id,w,h,`background:${bg};color:${fg};font:900 ${fs}px ${F[f]};border:6px solid ${b||fg};`,`<div style="${h>w?V:''}">${t}</div>`);
+box('dentist',200,620,'#f6f3e6','#c4161c','劉醫生牙科',108);
+box('teeth',420,150,'#fff8ec','#c4161c','鑲牙・脫牙・補牙',50,'Sans');
+box('fish',560,170,'#b5121b','#ffe14d','陳記魚蛋廠',100);
+box('store',420,150,'#0d6b3f','#fff3b0','士多・汽水',74);
+box('mahjong',150,430,'#123a8c','#ffffff','麻雀耍樂',90,'Sans');
+box('herbal',150,470,'#0b5d3b','#ffd84a','跌打醫館',100);
+box('barber',150,360,'#f7f7f2','#1b4fa0','理髮',118);
+box('cafe',430,170,'#f3e3b0','#a8201a','龍城冰室',98);
+box('noodle',150,430,'#e8b21c','#8c1010','麵粉廠',118);
+box('dent2',150,470,'#eef6ff','#0a3f8f','黃氏牙科',104,'Sans');
+box('metal',360,130,'#30343a','#f2f2f2','五金電器',76,'Sans');
+box('pawn',170,300,'#a3151a','#fff','押',130);
+// painted street plate, floor stencils
+c('street',420,150,'background:#e9e7dc;color:#141414;border:5px solid #1a1a1a;border-radius:10px;font:900 62px Noto Sans TC','<div>龍津道</div><div style="font:900 25px Noto Sans TC;margin-top:8px">LUNG CHUN ROAD</div>');
+for(let i=1;i<6;i++)c('f'+i,150,150,'color:#a3171b;font:900 66px Noto Serif TC',`<div>${'一二三四五'[i-1]}樓</div><div style="font-size:42px">${i}/F</div>`);
+c('roof',250,150,'color:#a3171b;font:900 92px Noto Serif TC','<div>天台↑</div>');
+c('nodump',130,560,'color:#b01b1b;font:900 80px LXGW WenKai TC',`<div style="${V}">嚴禁亂倒垃圾</div>`);
+c('wet',300,150,'background:#f0c419;color:#111;font:900 62px Noto Sans TC;border:6px solid #111','<div>小心地滑</div>');
+c('danger',200,200,'background:#e8e4d6;color:#b11a1a;font:900 46px Noto Sans TC;border:6px solid #b11a1a','<div style="font-size:84px">⚡</div><div>高壓危險</div>');
+c('mail',300,120,'background:#0f4a2f;color:#f4efdc;font:900 58px Noto Serif TC;border:4px solid #d9c98a','<div>郵政</div><div style="font:900 22px Noto Sans TC">POST</div>');
+const red='background:#b3161b;color:#1a0d05;';
+c('coupL',90,520,red+'font:74px LXGW WenKai TC',`<div style="${V}">天官賜福臨門</div>`);
+c('coupR',90,520,red+'font:74px LXGW WenKai TC',`<div style="${V}">出入平安順景</div>`);
+c('fu',150,150,red+'color:#e9b949;font:110px LXGW WenKai TC','福');
+c('god',150,230,'background:#8f1216;color:#f0c050;font:40px LXGW WenKai TC;border:8px solid #d49a2a',`<div style="${V}">門口土地財神</div>`);
+c('shrine',260,340,'background:#7c0d12;color:#f0c050;font:66px LXGW WenKai TC;border:14px solid #c78a22',`<div style="${V}">天后娘娘</div>`);
+c('cal',200,270,'background:#f4efe2;color:#c0161c;font:900 28px Noto Sans TC;border-top:34px solid #c0161c','<div>1987 一月</div><div style="font:900 130px Noto Serif TC">14</div><div style="font-size:26px">星期三</div>');
+const np=(id,h)=>c(id,300,400,'background:#cfc7b0;color:#1c1a17;font:900 44px Noto Serif TC;justify-content:flex-start;padding:14px;display:block;text-align:left',`<div style="font-size:30px;border-bottom:3px solid">城寨日報　一九八七年一月十四日</div><div style="margin:8px 0">${h}</div><div style="height:110px;background:linear-gradient(120deg,#555,#999 40%,#444 60%,#888)"></div><div style="font:15px/1.25 Kai;margin-top:8px">${'政府今日宣布清拆九龍城寨，居民將獲安置及補償。消息傳出後，街坊紛紛議論，有老居民表示不捨。'.repeat(5)}</div>`);
+np('news','九龍城寨<br>即將清拆');
+const post=(id,bg,fg,a,b)=>c(id,200,280,`background:${bg};color:${fg};font:900 52px Noto Serif TC;padding:4px`,`<div>${a}</div><div style="font:900 19px Noto Sans TC;margin-top:10px;white-space:nowrap">${b}</div>`);
+post('p1','#d8582a','#fff4d0','粵劇<br>帝女','今晚八時 老人中心');post('p2','#e6dfc8','#1a3f7a','招請<br>女工','塑膠廠 日薪現金');post('p3','#2c7a6b','#ffeeb8','冰鮮<br>牛奶','每日送到');post('p4','#efe9da','#a01818','有房<br>出租','三樓 包水電');post('p5','#c9a23a','#5a0f0f','光明<br>火柴','LUCKY MATCHES');
+c('graf',560,150,'color:#1d1d1d;font:96px LXGW WenKai TC','此路不通');c('graf2',420,150,'color:#1c3f86;font:80px LXGW WenKai TC;transform-origin:center','送水 電話');
+// letter + envelope
+c('env',420,240,'background:#d9c79c;color:#2a2118;font:44px LXGW WenKai TC;border:2px solid #a08a58',`<div>給養白鴿的姑娘</div><div style="font:24px LXGW WenKai TC;margin-top:14px;opacity:.7">九龍城寨　天台</div>`);
+// packaging labels
+const pk=[['#c8202a','#ffe9a8','金龍餅乾'],['#0f5c8c','#fff','海牌煉奶'],['#e6b422','#7b1113','孖寶麵'],['#1f7a45','#fff7d6','涼茶'],['#f2efe6','#b3161b','白米'],['#7b2d8c','#ffe27a','話梅糖'],['#e4572e','#fff','醬油'],['#f5f0dc','#195a9c','洗衣粉'],['#2b2b2b','#e7c46a','普洱茶'],['#db7093','#fff','香皂'],['#8c5a2b','#ffeec2','藥材'],['#d8d2c0','#333','電池']];
+pk.forEach((p,i)=>c('k'+i,128,128,`background:${p[0]};color:${p[1]};font:900 ${p[2].length>2?38:48}px Noto Serif TC;border:5px solid ${p[1]}`,`<div>${p[2].length>3?p[2].slice(0,2)+'<br>'+p[2].slice(2):p[2]}</div><div style="font:900 13px Noto Sans TC;margin-top:5px">淨重 454克</div>`));
+// pack
+C.sort((a,b)=>b.h-a.h||b.w-a.w);let x=4,y=4,rh=0;const R={};
+for(const k of C){if(x+k.w+4>2048){x=4;y+=rh+8;rh=0}k.x=x;k.y=y;R[k.id]=[x,y,k.w,k.h];x+=k.w+8;rh=Math.max(rh,k.h);const d=document.createElement('div');d.className='c';d.style.cssText=`left:${k.x}px;top:${k.y}px;width:${k.w}px;height:${k.h}px;`+k.css;d.innerHTML=k.html;d.querySelectorAll('div').forEach(e=>{if(e.style.writingMode){const t=[...e.textContent];e.removeAttribute('style');e.innerHTML=t.map(q=>`<div style="line-height:1.02">${q}</div>`).join('')}});document.body.append(d)}
+window.RECTS=R;window.USED=y+rh;document.fonts.ready.then(()=>setTimeout(()=>document.title='done',800))
+</script>
