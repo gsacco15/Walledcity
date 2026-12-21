@@ -1,3 +1,4 @@
+import { bytes } from './assets.js';
 // Spatial sound: looping emitters, one-shots, voices with a room impulse per zone.
 const BASE = new URL('../assets/audio/', import.meta.url).href;
 const LOOPS = { // file: [positions | null = everywhere, gain, reach m, test]
@@ -14,7 +15,7 @@ export class Sound {
     this.zone = '';
   }
   async load() { await Promise.all([...Object.keys(LOOPS), ...ONE].map(n => this.get(n))); for (const n in LOOPS) this.loop(n); }
-  async get(n) { if (this.buf[n]) return this.buf[n]; try { const r = await fetch(BASE + n + '.mp3'); if (!r.ok) return null; return this.buf[n] = await this.c.decodeAudioData(await r.arrayBuffer()); } catch { return null; } }
+  async get(n) { if (this.buf[n]) return this.buf[n]; try { return this.buf[n] = await this.c.decodeAudioData(await bytes(`assets/audio/${n}.mp3`)); } catch { return null; } }
   pan(p, ref = 1.2, roll = 1.3) { const n = this.c.createPanner(); n.panningModel = 'HRTF'; n.distanceModel = 'inverse'; n.refDistance = ref; n.rolloffFactor = roll; n.positionX.value = p[0]; n.positionY.value = p[1]; n.positionZ.value = p[2]; return n; }
   loop(n) { const b = this.buf[n]; if (!b) return; const [p, g, reach] = LOOPS[n], s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .05; s.loopEnd = b.duration - .1; const G = this.c.createGain(); G.gain.value = 0; const f = this.c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 18000; s.connect(f); f.connect(G); let o = G; if (p) { o = this.pan(p, 2.5, .6); G.connect(o); } o.connect(this.duck); s.start(0, Math.random() * b.duration); this.L[n] = { G, f, p, g, reach, s }; }
   play(n, o = {}) { const b = this.buf[n]; if (!this.c || !b) return null; const s = this.c.createBufferSource(); s.buffer = b; s.playbackRate.value = o.rate || 1; const g = this.c.createGain(); g.gain.value = o.gain ?? 1; s.connect(g); let e = g; if (o.at) { e = this.pan(o.at, o.ref || 1.5); g.connect(e); } e.connect(this.out); if (o.wet) { const w = this.c.createGain(); w.gain.value = o.wet; e.connect(w); w.connect(this.send); } if (o.dur) { const t = this.c.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.gain ?? 1, t + .008); g.gain.setValueAtTime(o.gain ?? 1, t + o.dur - .06); g.gain.linearRampToValueAtTime(0, t + o.dur); s.start(t, Math.max(0, o.off || 0), o.dur); } else s.start(); s.g = g; return s; }

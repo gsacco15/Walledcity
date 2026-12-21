@@ -26,6 +26,8 @@ Open <http://localhost:8000>. A web server is needed because the game loads its 
 - `src/fx.js` (steam, dust, drips, tubes that struggle to start), `src/life.js` (fish, bead curtains, sparks, meters, insects), `src/tv.js` (televisions, radios, a playable arcade machine), `src/creatures.js` (people, pigeons, the jet).
 - `src/story.js` is the script and waypoints, `src/game.js` the player and story logic, `src/audio.js` the spatial sound.
 
+`node tools/build_site.mjs <out dir>` copies the game with its assets gathered into a few JSON packs, for hosts that limit file types or counts.
+
 After changing geometry or lights in `city.js`, bake again. `tools/bake.mjs` lists its arguments; it needs `sharp`.
 
 People are photographs raised into relief, with moving heads, eyes, mouths and hands. They are not full 3D bodies, so they turn to keep facing you.

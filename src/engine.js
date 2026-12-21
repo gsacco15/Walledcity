@@ -1,3 +1,4 @@
+import { bytes, image } from './assets.js';
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/addons/loaders/GLTFLoader.js';
 import { MATS } from './kit.js';
@@ -21,10 +22,10 @@ export class Engine {
     this.mats = {}; this.exp = 1; this.expT = 1; this.mirror = true; this.dyn = [];
   }
   async load(prog) {
-    const U = this.U, tl = new THREE.TextureLoader(); let done = 0, total = 1; const tick = p => p.then(v => (prog(++done / total), v));
+    const U = this.U; let done = 0, total = 1; const tick = p => p.then(v => (prog(++done / total), v));
     const an = Math.min(this.low ? 4 : 8, this.r.capabilities.getMaxAnisotropy());
-    const tex = (url, o = {}) => tick(new Promise((ok, no) => tl.load(BASE + url, t => { t.colorSpace = THREE.NoColorSpace; if (!o.clamp) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = o.an ?? an; if (o.lm) t.flipY = false; if (o.nomip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } if (this.low && o.half && t.image.width > 512) { const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(t.image, 0, 0, 512, 512); t.image = c; } ok(t); }, undefined, () => no(new Error('could not load ' + url)))));
-    const bin = url => tick(fetch(BASE + url).then(r => { if (!r.ok) throw new Error('could not load ' + url); return r.arrayBuffer(); }));
+    const tex = (url, o = {}) => tick(image(url).then(im => { const t = new THREE.Texture(im); t.needsUpdate = true; t.colorSpace = THREE.NoColorSpace; if (!o.clamp) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = o.an ?? an; if (o.lm) t.flipY = false; if (o.nomip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } if (this.low && o.half && t.image.width > 512) { const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(t.image, 0, 0, 512, 512); t.image = c; } return t; }));
+    const bin = url => tick(bytes(url));
     const W = this.W = buildCity(), used = new Set(); for (const b of W.batches.values()) used.add(b.mat); ['gmetal', 'corr', 'rcorr', 'wood', 'rust', 'pwood'].forEach(m => used.add(m)); const sets = [...new Set([...used].map(m => MATS[m][0]).filter(t => t && t[0] != '@'))], names = [...new Set(W.models.map(m => m.name.split('#')[0]))]; total = sets.length * 3 + names.length + 8;
     const T = {}, jobs = sets.flatMap(s => ['diff', 'nor', 'arm'].map(k => tex(`assets/tex/${s}_${k}.webp`, { half: 1 }).then(t => T[s + k] = t)));
     const saveCIB = window.createImageBitmap; try { window.createImageBitmap = undefined; } catch { } const gl = new GLTFLoader(), G = {}; try { window.createImageBitmap = saveCIB; } catch { }

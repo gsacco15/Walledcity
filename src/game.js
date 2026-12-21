@@ -8,6 +8,7 @@ import { Birds, Plane, person, pad, meshes } from './creatures.js';
 import { LINES, GOALS, LOOK, NODES, EDGES, TARGET } from './story.js';
 import { ROOF } from './city.js';
 import { rng } from './kit.js';
+import { release } from './assets.js';
 const V = THREE.Vector3, $ = i => document.getElementById(i), BASE = new URL('..', import.meta.url).href, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), KEY = 'walled-city-1987';
 const cfg = { sens: 1, vol: 1, subs: true, bob: !matchMedia('(prefers-reduced-motion:reduce)').matches, step: 0 }; try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { } };
@@ -21,7 +22,7 @@ export class Game {
   async load(prog) {
     const e = this.e; await e.load(k => prog(k * .93)); this.W = e.W; this.cols = e.W.cols.map(c => c.slice()); this.gateCol = [20, 0, 14.42, 21.1, 2.2, 14.62]; this.cols.push(this.gateCol);
     this.fx = new FX(e, this.snd); this.life = new Life(e, this.snd, this.fx); this.tv = new Electronics(e, this.snd, BASE); this.birds = new Birds(e, e.W.spots); this.plane = new Plane(e); this.npc = {}; const ps = await Promise.all(e.W.chars.map(c => person(e, c, BASE))); ps.forEach(p => { this.npc[p.c.id] = p; const g = p.G.position, r = p.c.id == 'mahjong' ? .75 : .28; this.cols.push(p.col = [g.x - r, g.y, g.z - r, g.x + r, g.y + 1.6, g.z + r]); }); prog(.97);
-    this.props(); this.input(); e.resize(innerWidth, innerHeight); this.place(); e.frame(.016, 1); prog(1);
+    this.props(); this.input(); e.resize(innerWidth, innerHeight); this.place(); e.frame(.016, 1); release(); prog(1);
   }
   props() { // things the story moves
     const e = this.e, S = this.W.spots, grp = (b, x, y, z) => { const g = meshes(e, b); g.position.set(x, y, z); e.scene.add(g); e.dyn.push(g); return g; };
